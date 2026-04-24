@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Digital Marketing & Content Creation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --card: #16161f;
+      --accent: #ff4d6d;
+      --accent2: #ffb347;
+      --accent3: #7b61ff;
+      --text: #f0eff5;
+      --muted: #7a7a99;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE OVERLAY ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 80px 60px 80px 80px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(72px, 8vw, 120px);
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 28px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.4s forwards;
+    }
+
+    h1 span {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 380px;
+      line-height: 1.8;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.6s forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.8s forwards;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border-radius: 2px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: #ff2244; transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--text); transform: translateY(-2px); }
+
+    /* ─── HERO RIGHT ─── */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-visual {
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(ellipse 60% 60% at 60% 40%, rgba(255,77,109,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 70%, rgba(123,97,255,0.15) 0%, transparent 60%);
+    }
+
+    .floating-cards {
+      position: relative;
+      width: 340px;
+      height: 420px;
+    }
+
+    .fcard {
+      position: absolute;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .fcard:nth-child(1) {
+      background: rgba(255,77,109,0.12);
+      width: 200px;
+      top: 0; left: 20px;
+      animation-delay: 0s;
+    }
+    .fcard:nth-child(2) {
+      background: rgba(123,97,255,0.12);
+      width: 180px;
+      bottom: 40px; right: 0;
+      animation-delay: -2s;
+    }
+    .fcard:nth-child(3) {
+      background: rgba(255,179,71,0.1);
+      width: 160px;
+      top: 140px; right: 30px;
+      animation-delay: -4s;
+    }
+
+    .fcard-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .fcard-stat {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .fcard-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding: 120px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(48px, 5vw, 72px);
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 60px;
+    }
+
+    /* ─── SKILLS ─── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 60px;
+    }
+
+    .skill-block {
+      background: var(--card);
+      padding: 40px 32px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-block::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+
+    .skill-block:hover { background: #1c1c27; }
+    .skill-block:hover::after { transform: scaleX(1); }
+
+    .skill-icon {
+      font-size: 32px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .skill-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .skill-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 2px;
+    }
+
+    /* ─── WORK / PORTFOLIO ─── */
+    .work-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .work-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .work-card:hover { transform: translateY(-6px); border-color: rgba(255,77,109,0.3); }
+    .work-card:hover .work-thumb { filter: brightness(1.1); }
+
+    .work-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+    }
+
+    .work-thumb {
+      height: 240px;
+      transition: filter 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .work-card.featured .work-thumb {
+      height: 100%;
+      min-height: 320px;
+    }
+
+    .work-thumb-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 64px;
+      position: relative;
+    }
+
+    .thumb-1 { background: linear-gradient(135deg, #ff4d6d22, #ff4d6d44); }
+    .thumb-2 { background: linear-gradient(135deg, #7b61ff22, #7b61ff44); }
+    .thumb-3 { background: linear-gradient(135deg, #ffb34722, #ffb34744); }
+    .thumb-4 { background: linear-gradient(135deg, #00c9a722, #00c9a744); }
+
+    .work-info {
+      padding: 28px;
+    }
+
+    .work-category {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .work-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .work-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .work-tools {
+      display: flex;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── ABOUT / E-RIVEZ CONCEPT ─── */
+    .concept-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .concept-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 120px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .concept-text h2 { margin-bottom: 24px; }
+
+    .concept-text p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .concept-mockup {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 32px;
+      position: relative;
+    }
+
+    .mockup-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .mockup-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .mockup-dot:nth-child(1) { background: #ff5f57; }
+    .mockup-dot:nth-child(2) { background: #febc2e; }
+    .mockup-dot:nth-child(3) { background: #28c840; }
+
+    .mockup-post {
+      background: var(--bg);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .post-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: white;
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.05em;
+    }
+
+    .post-name {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .post-handle {
+      font-size: 11px;
+      color: var(--muted);
+      font-family: 'DM Mono', monospace;
+    }
+
+    .post-visual {
+      height: 120px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, rgba(255,77,109,0.2), rgba(123,97,255,0.2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      margin-bottom: 12px;
+    }
+
+    .post-text {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .post-stats {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .post-stat {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .post-stat span { color: var(--accent); }
+
+    /* ─── CONTACT ─── */
+    .contact-section {
+      text-align: center;
+      padding: 120px 80px;
+    }
+
+    .contact-section h2 { margin-bottom: 16px; }
+
+    .contact-sub {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 48px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .contact-email {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(32px, 4vw, 56px);
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 48px;
+      transition: opacity 0.2s;
+    }
+
+    .contact-email:hover { opacity: 0.7; }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .social-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-note {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ─── DIVIDER ─── */
+    .full-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-14px); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50%       { opacity: 1; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 80px 32px; }
+      section { padding: 80px 32px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .work-grid { grid-template-columns: 1fr; }
+      .work-card.featured { grid-template-columns: 1fr; }
+      .work-card.featured .work-thumb { min-height: 200px; }
+      .concept-inner { grid-template-columns: 1fr; padding: 80px 32px; gap: 40px; }
+      footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HERO ═══ -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Available — Stage PFE & Temps Partiel</div>
+      <h1>Votre<span>Prénom<br/>Nom</span></h1>
+      <p class="hero-desc">
+        Chargé(e) de Marketing Digital & Community Management — 
+        je crée des contenus qui captent l'attention, construisent des communautés 
+        et transforment les marques en expériences mémorables.
+      </p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">Voir mes créations</a>
+        <a href="#contact" class="btn btn-outline">Me contacter</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hero-visual"></div>
+      <div class="floating-cards">
+        <div class="fcard">
+          <div class="fcard-label">Engagement moyen</div>
+          <div class="fcard-stat">8.4%</div>
+          <div class="fcard-desc">Sur campagnes Instagram</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-label">Projets réalisés</div>
+          <div class="fcard-stat">12+</div>
+          <div class="fcard-desc">Visuels & vidéos</div>
+        </div>
+        <div class="fcard">
+          <div class="fcard-label">Outils maîtrisés</div>
+          <div class="fcard-stat">6</div>
+          <div class="fcard-desc">Canva · AE · CapCut · AI</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      Scroll
+    </div>
+  </div>
+
+  <div class="full-divider"></div>
+
+  <!-- ═══ SKILLS ═══ -->
+  <section id="skills">
+    <div class="section-label">Compétences</div>
+    <h2>Ce que<br/>je maîtrise</h2>
+
+    <div class="skills-grid">
+      <div class="skill-block">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-title">Design Visuel</div>
+        <div class="skill-desc">Création de visuels percutants adaptés à chaque plateforme — du post Instagram à la bannière LinkedIn.</div>
+        <div class="skill-tags">
+          <span class="tag">Canva Pro</span>
+          <span class="tag">Figma</span>
+          <span class="tag">Photoshop</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <span class="skill-icon">🎬</span>
+        <div class="skill-title">Vidéo & Motion</div>
+        <div class="skill-desc">Production de Reels, TikToks et animations motion design qui génèrent de l'engagement organique.</div>
+        <div class="skill-tags">
+          <span class="tag">After Effects</span>
+          <span class="tag">CapCut</span>
+          <span class="tag">Premiere</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <span class="skill-icon">📱</span>
+        <div class="skill-title">Community Management</div>
+        <div class="skill-desc">Animation de communautés, calendriers éditoriaux et stratégies de contenu multi-plateformes.</div>
+        <div class="skill-tags">
+          <span class="tag">Instagram</span>
+          <span class="tag">TikTok</span>
+          <span class="tag">LinkedIn</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <span class="skill-icon">🤖</span>
+        <div class="skill-title">IA & Marketing</div>
+        <div class="skill-desc">Utilisation des outils IA (ChatGPT, Midjourney, Claude) pour accélérer la création de contenu.</div>
+        <div class="skill-tags">
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Midjourney</span>
+          <span class="tag">Runway ML</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <span class="skill-icon">📊</span>
+        <div class="skill-title">Analytics & SEO</div>
+        <div class="skill-desc">Analyse des performances, optimisation des contenus et reportings basés sur les données réelles.</div>
+        <div class="skill-tags">
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Google Analytics</span>
+          <span class="tag">Notion</span>
+        </div>
+      </div>
+
+      <div class="skill-block">
+        <span class="skill-icon">✍️</span>
+        <div class="skill-title">Copywriting</div>
+        <div class="skill-desc">Rédaction de captions, scripts vidéo et messages clés qui parlent aux audiences cibles.</div>
+        <div class="skill-tags">
+          <span class="tag">FR / EN</span>
+          <span class="tag">Storytelling</span>
+          <span class="tag">UX Writing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ WORK ═══ -->
+  <section id="work">
+    <div class="section-label">Portfolio</div>
+    <h2>Créations<br/>& Projets</h2>
+
+    <div class="work-grid">
+
+      <!-- Featured Project -->
+      <a class="work-card featured" href="#">
+        <div class="work-thumb thumb-1">
+          <div class="work-thumb-inner">🎓</div>
+        </div>
+        <div class="work-info">
+          <div class="work-category">Concept — E-RIVEZ</div>
+          <div class="work-title">Campagne de lancement réseaux sociaux</div>
+          <div class="work-desc">
+            Concept de campagne pour E-RIVEZ : série de 9 posts Instagram cohérents, 
+            2 Reels et une stratégie de contenu sur 30 jours pour booster l'acquisition 
+            sur la plateforme e-learning. Objectif : +500 inscrits en 1 mois.
+          </div>
+          <div class="work-tools">
+            <span class="tag">Canva</span>
+            <span class="tag">CapCut</span>
+            <span class="tag">Stratégie éditoriale</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 2 -->
+      <a class="work-card" href="#">
+        <div class="work-thumb thumb-2">
+          <div class="work-thumb-inner">✨</div>
+        </div>
+        <div class="work-info">
+          <div class="work-category">Motion Design</div>
+          <div class="work-title">Intro animée — [Projet École/Perso]</div>
+          <div class="work-desc">Remplacez par votre vrai projet After Effects ou CapCut.</div>
+          <div class="work-tools">
+            <span class="tag">After Effects</span>
+            <span class="tag">Motion</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 3 -->
+      <a class="work-card" href="#">
+        <div class="work-thumb thumb-3">
+          <div class="work-thumb-inner">📸</div>
+        </div>
+        <div class="work-info">
+          <div class="work-category">Brand Design</div>
+          <div class="work-title">Identité visuelle — [Votre Projet]</div>
+          <div class="work-desc">Remplacez par votre vrai projet de design ou charte graphique.</div>
+          <div class="work-tools">
+            <span class="tag">Canva</span>
+            <span class="tag">Branding</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 4 -->
+      <a class="work-card" href="#">
+        <div class="work-thumb thumb-4">
+          <div class="work-thumb-inner">📱</div>
+        </div>
+        <div class="work-info">
+          <div class="work-category">Social Media</div>
+          <div class="work-title">Community Management — [Page/Asso]</div>
+          <div class="work-desc">Remplacez par votre expérience réelle de CM ou projet personnel.</div>
+          <div class="work-tools">
+            <span class="tag">Instagram</span>
+            <span class="tag">TikTok</span>
+            <span class="tag">Analytics</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ═══ CONCEPT E-RIVEZ ═══ -->
+  <div class="concept-section">
+    <div class="concept-inner">
+      <div class="concept-text">
+        <div class="section-label">Pourquoi E-RIVEZ</div>
+        <h2>Ma vision<br/>pour vous</h2>
+        <p>
+          J'ai analysé la plateforme E-RIVEZ et son positionnement dans l'e-learning. 
+          Je vois une opportunité forte de construire une communauté engagée autour du 
+          contenu éducatif — un secteur où l'authenticité et la pédagogie font la différence.
+        </p>
+        <p>
+          Mon approche : des contenus qui éduquent d'abord, qui vendent ensuite. 
+          Des formats adaptés à chaque plateforme, une ligne éditoriale cohérente, 
+          et une créativité augmentée par les outils IA.
+        </p>
+        <div style="margin-top: 32px;">
+          <a href="mailto:job@e-rivez.com?subject=Candidature Marketing Digital – Stage PFE" class="btn btn-primary">
+            Postuler maintenant →
+          </a>
+        </div>
+      </div>
+
+      <div class="concept-mockup">
+        <div class="mockup-bar">
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+          <div class="mockup-dot"></div>
+        </div>
+
+        <div class="mockup-post">
+          <div class="post-header">
+            <div class="post-avatar">ER</div>
+            <div>
+              <div class="post-name">E-RIVEZ</div>
+              <div class="post-handle">@e-rivez.official</div>
+            </div>
+          </div>
+          <div class="post-visual">🚀</div>
+          <div class="post-text">
+            Votre prochain niveau commence ici. Découvrez nos formations 
+            conçues par des experts — à votre rythme, partout. #elearning #formation
+          </div>
+          <div class="post-stats">
+            <div class="post-stat"><span>1.2k</span> likes</div>
+            <div class="post-stat"><span>84</span> commentaires</div>
+            <div class="post-stat"><span>340</span> partages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CONTACT ═══ -->
+  <section id="contact" class="contact-section">
+    <div class="section-label" style="justify-content:center;">Contact</div>
+    <h2>Travaillons<br/>ensemble</h2>
+    <p class="contact-sub">
+      Disponible pour un stage PFE 6 mois ou un poste à temps partiel dès maintenant.
+    </p>
+    <a class="contact-email" href="mailto:votre@email.com">votre@email.com</a>
+    <div class="socials">
+      <a href="#" class="social-pill">LinkedIn</a>
+      <a href="#" class="social-pill">Instagram</a>
+      <a href="#" class="social-pill">Behance</a>
+      <a href="#" class="social-pill">TikTok</a>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-name">Prénom Nom — Portfolio 2025</div>
+    <div class="footer-note">Marketing Digital · Content Creation · Community Management</div>
+  </footer>
+
+</body>
+</html>
